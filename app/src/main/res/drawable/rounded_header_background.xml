@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Цвет фона: ссылка на ресурс tab_color_daily из colors.xml -->
+    <solid android:color="@color/tab_color_daily" />
+
+    <!-- Радиус закругления углов (укажите значение в dp, например, 16dp для заметного закругления) -->
+    <corners android:radius="16dp" />
+
+    <!-- Опционально: обводка (stroke) для границы, если требуется -->
+    <stroke
+        android:width="1dp"
+        android:color="@android:color/transparent" /> <!-- Прозрачная обводка по умолчанию -->
+</shape>

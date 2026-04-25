@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/glass_background"
+    android:padding="24dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:background="@color/login_text_input_colors"
+        android:layout_gravity="center_horizontal"
+        android:alpha="0.5"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Восстановление доступа"
+        android:textSize="20sp"
+        android:fontFamily="@font/comfortaa_bold"
+        android:textColor="@color/google_blue"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"/>
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggle_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:singleSelection="true"
+        app:checkedButton="@id/btn_tab_password"
+        app:selectionRequired="true"
+        android:layout_marginBottom="20dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_tab_password"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Пароль"
+            android:fontFamily="@font/comfortaa_bold"
+            android:textColor="@color/google_blue"
+            app:strokeColor="@color/google_blue"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_tab_login"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Почта"
+            android:fontFamily="@font/comfortaa_bold"
+            android:textColor="@color/google_blue"
+            app:strokeColor="@color/google_blue"/>
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <LinearLayout
+        android:id="@+id/container_password_reset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Введите вашу почту, и мы отправим ссылку для сброса пароля."
+            android:textSize="14sp"
+            android:textColor="@color/text_input_color"
+            android:fontFamily="@font/comfortaa_bold"
+            android:layout_marginBottom="12dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ваш Email"
+            app:startIconDrawable="@drawable/ic_email"
+            app:boxStrokeColor="@color/login_text_input_colors"
+            app:hintTextColor="@color/login_text_input_colors"
+            app:startIconTint="@color/login_text_input_colors">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/recovery_email_et"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress"
+                android:textColor="@color/text_input_color"
+                android:fontFamily="@font/comfortaa_bold"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_send_reset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Сбросить пароль"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/google_blue"
+            android:fontFamily="@font/comfortaa_bold"
+            app:cornerRadius="12dp"
+            android:paddingVertical="12dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/container_login_recovery"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Введите номер телефона, указанный при регистрации."
+            android:textSize="14sp"
+            android:textColor="@color/text_input_color"
+            android:fontFamily="@font/comfortaa_bold"
+            android:layout_marginBottom="12dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Номер телефона"
+            app:startIconDrawable="@drawable/ic_phone"
+            app:boxStrokeColor="@color/login_text_input_colors"
+            app:hintTextColor="@color/login_text_input_colors"
+            app:startIconTint="@color/login_text_input_colors">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/recovery_phone_et"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="phone"
+                android:textColor="@color/text_input_color"
+                android:fontFamily="@font/comfortaa_bold"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/found_email_tv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text=""
+            android:textIsSelectable="true"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:textColor="@color/purple_500"
+            android:fontFamily="@font/comfortaa_bold"
+            android:visibility="gone"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_find_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Найти почту"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/google_blue"
+            android:fontFamily="@font/comfortaa_bold"
+            app:cornerRadius="12dp"
+            android:paddingVertical="12dp"/>
+    </LinearLayout>
+
+</LinearLayout>

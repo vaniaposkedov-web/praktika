@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="calendar_cell_size">40dp</dimen>
+    <dimen name="tab_translation">1dp</dimen>
+    <dimen name="card_corner_radius">8dp</dimen>
+    <dimen name="margin_small">8dp</dimen>
+    <dimen name="user_item_height">48dp</dimen>
+    <dimen name="group_box_height">48dp</dimen>
+
+    <dimen name="tab_height">40dp</dimen>
+    <dimen name="tab_padding">8dp</dimen>
+    <dimen name="tab_corner_radius">12dp</dimen>
+    <dimen name="tab_text_min_size">8sp</dimen>
+    <dimen name="tab_text_max_size">18sp</dimen>
+
+    <dimen name="button_text_size">30sp</dimen>
+    <dimen name="button_size">32dp</dimen>
+
+    <dimen name="header_button_size">48dp</dimen>
+    <dimen name="wish_text_size">18sp</dimen>
+
+    <dimen name="default_button_text_size">14sp</dimen>
+    <dimen name="min_chip_height">48dp</dimen>
+
+
+
+    <dimen name="min_chip_height_target">44dp</dimen>
+
+    <dimen name="min_chip_height_small">36dp</dimen>
+
+
+    <dimen name="splash_logo_size">180dp</dimen>
+    <dimen name="splash_text_size">24sp</dimen>
+    <dimen name="splash_text_margin_bottom">16dp</dimen>
+
+    <dimen name="register_logo_size">140dp</dimen>
+    <dimen name="login_logo_size">180dp</dimen>
+    <dimen name="form_max_width">600dp</dimen>
+    <dimen name="container_margin_horizontal">16dp</dimen>
+
+</resources>

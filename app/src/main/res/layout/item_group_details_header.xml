@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <ImageView
+        android:id="@+id/iv_group_avatar"
+        android:layout_width="90dp"
+        android:layout_height="90dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/circle_white"
+        android:padding="5dp"
+        android:scaleType="centerCrop"
+        tools:src="@drawable/ic_group" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_edit_avatar"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Изменить иконку"
+        android:textColor="@android:color/white"
+        app:backgroundTint="#40FFFFFF"
+        app:cornerRadius="16dp"
+        app:icon="@drawable/ic_edit"
+        app:iconTint="@android:color/white"
+        app:strokeColor="@android:color/white" />
+
+    <TextView
+        android:id="@+id/tv_group_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/comfortaa_bold"
+        android:textColor="@android:color/white"
+        android:textSize="24sp"
+        tools:text="Название Группы" />
+
+    <TextView
+        android:id="@+id/tv_member_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:textColor="#B0FFFFFF"
+        android:textSize="14sp"
+        tools:text="Участников: 5" />
+</LinearLayout>

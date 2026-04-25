@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Верх: Текст по вертикали и картинка параллельно -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Добавить"
+                android:textSize="30sp"
+                android:textColor="@color/tab_color_profile"
+                android:fontFamily="@font/comfortaa_bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Группу"
+                android:textSize="25sp"
+                android:textColor="@color/tab_color_profile"
+                android:fontFamily="@font/comfortaa_bold" />
+
+
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="160dp"
+            android:layout_height="110dp"
+            android:contentDescription="Иконка группы"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_group" />
+
+    </LinearLayout>
+
+    <!-- Линия -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@android:color/darker_gray"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Название группы -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Название группы"
+        android:textSize="20sp"
+        android:textColor="@android:color/black"
+        android:fontFamily="@font/comfortaa_bold" />
+
+    <!-- EditText в MaterialCardView -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        app:cardBackgroundColor="@color/tab_color_profile"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="2dp"
+        app:strokeColor="@color/tab_color_events"
+        app:strokeWidth="3dp">
+
+        <EditText
+            android:id="@+id/et_group_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:hint="Введите название"
+            android:padding="12dp"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
+            android:textColorHint="@color/white"
+            android:fontFamily="@font/comfortaa_bold" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- TextView для номера телефона -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Введи номер телефона"
+        android:textSize="20sp"
+        android:textColor="@android:color/black"
+        android:fontFamily="@font/comfortaa_bold" />
+
+    <!-- Поле ввода номера -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        app:cardBackgroundColor="@color/tab_color_profile"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="2dp"
+        app:strokeColor="@color/tab_color_events"
+        app:strokeWidth="3dp">
+
+        <EditText
+            android:id="@+id/et_phone_search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:hint="Введите номер телефона"
+            android:padding="12dp"
+            android:inputType="phone"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
+            android:textColorHint="@color/white"
+            android:fontFamily="@font/comfortaa_bold" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Контейнер для результата поиска (под et_phone_search) -->
+    <LinearLayout
+        android:id="@+id/ll_search_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="8dp" />
+
+    <!-- Контейнер для pending added users (under ll_search_result) -->
+    <LinearLayout
+        android:id="@+id/ll_pending_users"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="8dp" />
+
+    <!-- Круг для выбора цвета (слева) + текст напротив -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="16dp">
+
+        <ImageView
+            android:id="@+id/iv_color_circle"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@drawable/circle_black"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Выбор цвета" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="выберите цвет группы"
+            android:textSize="20sp"
+            android:textColor="@android:color/black"
+            android:fontFamily="@font/comfortaa_bold" />
+
+    </LinearLayout>
+
+    <!-- CheckBox'ы вертикально к левой стороне -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="16dp">
+
+        <CheckBox
+            android:id="@+id/cb_add_chat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Добавить чатик"
+            android:textSize="14sp"
+            android:fontFamily="@font/comfortaa_bold"
+            android:textColor="@android:color/black"
+            app:buttonTint="@color/tab_color_events"
+            app:useMaterialThemeColors="true" />
+
+        <CheckBox
+            android:id="@+id/cb_notify_events"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Уведомлять о добавленных событиях"
+            android:textSize="14sp"
+            android:fontFamily="@font/comfortaa_bold"
+            android:textColor="@android:color/black"
+            app:buttonTint="@color/tab_color_events"
+            app:useMaterialThemeColors="true" />
+
+    </LinearLayout>
+
+    <!-- Кнопки "Добавить" и "Отменить" -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
+        android:gravity="end">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cancel_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Отменить"
+            android:layout_marginEnd="8dp"
+            android:textColor="@color/tab_color_events"
+            app:backgroundTint="@color/white"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/tab_color_events"
+            app:strokeWidth="1dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_group_confirm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Добавить"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/tab_color_events"
+            app:cornerRadius="12dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

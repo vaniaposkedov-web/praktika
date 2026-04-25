@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/recovery_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/glass_background"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/recovery_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/comfortaa_bold"
+        android:text="Восстановление доступа"
+        android:textColor="@color/google_blue"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/btn_close"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="@drawable/ic_close"
+        app:tint="@color/login_text_input_colors"
+        android:background="?selectableItemBackgroundBorderless"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ViewFlipper
+        android:id="@+id/view_flipper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:inAnimation="@android:anim/slide_in_left"
+        android:outAnimation="@android:anim/slide_out_right"
+        app:layout_constraintTop_toBottomOf="@id/recovery_title"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/step_phone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Введите номер телефона, привязанный к аккаунту, чтобы получить код подтверждения."
+                android:fontFamily="@font/comfortaa_bold"
+                android:textSize="12sp"
+                android:textColor="@color/text_input_color"
+                android:alpha="0.7"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Номер телефона"
+                app:startIconDrawable="@drawable/ic_phone"
+                app:startIconTint="@color/login_text_input_colors"
+                app:boxStrokeColor="@color/login_text_input_colors"
+                app:hintTextColor="@color/login_text_input_colors">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/recovery_phone_et"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    android:textColor="@color/text_input_color"
+                    android:fontFamily="@font/comfortaa_bold"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_send_code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Получить код"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/google_blue"
+                android:fontFamily="@font/comfortaa_bold"
+                app:cornerRadius="12dp"
+                android:paddingVertical="12dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/step_otp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/otp_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Код отправлен на номер..."
+                android:fontFamily="@font/comfortaa_bold"
+                android:textSize="12sp"
+                android:textColor="@color/text_input_color"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Код из СМС"
+                app:boxStrokeColor="@color/google_blue"
+                app:hintTextColor="@color/google_blue">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/otp_et"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLength="6"
+                    android:letterSpacing="0.3"
+                    android:gravity="center"
+                    android:textSize="24sp"
+                    android:textColor="@color/text_input_color"
+                    android:fontFamily="@font/comfortaa_bold"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:id="@+id/timer_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:59"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:textColor="@color/text_input_color"/>
+
+                <TextView
+                    android:id="@+id/resend_code_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Отправить снова"
+                    android:layout_marginStart="16dp"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:textColor="@color/google_blue"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_verify_code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Подтвердить"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/google_blue"
+                android:fontFamily="@font/comfortaa_bold"
+                app:cornerRadius="12dp"
+                android:paddingVertical="12dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/step_new_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Придумайте новый пароль для вашего аккаунта."
+                android:fontFamily="@font/comfortaa_bold"
+                android:textSize="12sp"
+                android:textColor="@color/text_input_color"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Новый пароль"
+                app:endIconMode="password_toggle"
+                app:boxStrokeColor="@color/login_text_input_colors"
+                app:hintTextColor="@color/login_text_input_colors">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/new_password_et"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:textColor="@color/text_input_color"
+                    android:fontFamily="@font/comfortaa_bold"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Повторите пароль"
+                app:endIconMode="password_toggle"
+                app:boxStrokeColor="@color/login_text_input_colors"
+                app:hintTextColor="@color/login_text_input_colors">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/confirm_new_password_et"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:textColor="@color/text_input_color"
+                    android:fontFamily="@font/comfortaa_bold"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Сохранить и войти"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/google_blue"
+                android:fontFamily="@font/comfortaa_bold"
+                app:cornerRadius="12dp"
+                android:paddingVertical="12dp"/>
+        </LinearLayout>
+
+    </ViewFlipper>
+
+    <ProgressBar
+        android:id="@+id/recovery_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

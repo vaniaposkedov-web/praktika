@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Текст "Добавить новую задачу" по центру -->
+    <TextView
+        android:id="@+id/tv_dialog_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Добавить новую задачу"
+        android:textSize="18sp"
+        android:textColor="@color/tab_color_daily"
+        android:fontFamily="@font/comfortaa_bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Текст "Напишите название задачи" -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Напишите название задачи"
+        android:textSize="14sp"
+        android:textColor="@color/tab_color_daily"
+        android:fontFamily="@font/comfortaa_bold"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Поле ввода названия задачи -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Название задачи">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_dialog_task_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Текст "выберите время задачи" -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="выберите время задачи"
+        android:textSize="14sp"
+        android:textColor="@color/tab_color_daily"
+        android:fontFamily="@font/comfortaa_bold"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Поля ввода времени "от" и "до" -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="От (HH:MM)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_dialog_start_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:focusable="false"
+                android:clickable="true" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" по "
+            android:textSize="14sp"
+            android:textColor="@color/tab_color_daily"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="До (HH:MM)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_dialog_end_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:focusable="false"
+                android:clickable="true" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <!-- Кнопки "отмена" и "добавить" -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_dialog_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="отмена"
+            android:textColor="@color/tab_color_daily"
+            app:backgroundTint="@android:color/transparent"
+            app:strokeColor="@color/tab_color_daily"
+            app:strokeWidth="1dp"
+            android:layout_marginEnd="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_dialog_add"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="добавить"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/tab_color_daily" />
+
+    </LinearLayout>
+
+</LinearLayout>

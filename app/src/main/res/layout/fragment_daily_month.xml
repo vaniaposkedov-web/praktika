@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.calendarfamely.Daily.ui.views.DailyCalendarView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/daily_calendar_view_page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />

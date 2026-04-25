@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "273215941280",
+    "firebase_url": "https://schoolproject-730ec-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "schoolproject-730ec",
+    "storage_bucket": "schoolproject-730ec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273215941280:android:f2738557c850e3108cf7c5",
+        "android_client_info": {
+          "package_name": "com.example.calendar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5xEVSd1jnfx7ucDIgaUxZAsFZxgJIxnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273215941280:android:70ff893740f39f9a8cf7c5",
+        "android_client_info": {
+          "package_name": "com.example.calendarfamely"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5xEVSd1jnfx7ucDIgaUxZAsFZxgJIxnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273215941280:android:2c40e6d40974b00f8cf7c5",
+        "android_client_info": {
+          "package_name": "com.example.schooltreining"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5xEVSd1jnfx7ucDIgaUxZAsFZxgJIxnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

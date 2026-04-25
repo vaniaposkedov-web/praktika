@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Первый слой: прозрачный центр, переход к #06039F -->
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:gradientRadius="70%"
+                android:startColor="#00FFFFFF"
+                android:endColor="#FF06039F" />
+        </shape>
+    </item>
+    <!-- Второй слой: от #06039F к #100DC2 -->
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:gradientRadius="60%"
+                android:startColor="#FF06039F"
+                android:endColor="#FF100DC2" />
+        </shape>
+    </item>
+    <!-- Третий слой: от #100DC2 к #3C40FF -->
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:gradientRadius="55%"
+                android:startColor="#FF100DC2"
+                android:endColor="#FF3C40FF" />
+        </shape>
+    </item>
+    <!-- Четвертый слой: от #3C40FF к #A5A7FF -->
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:gradientRadius="50%"
+                android:startColor="#FF3C40FF"
+                android:endColor="#FFA5A7FF" />
+        </shape>
+    </item>
+</layer-list>

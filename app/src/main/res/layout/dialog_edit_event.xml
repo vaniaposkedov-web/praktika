@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/dialog_background"
+    android:paddingTop="16dp"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:id="@+id/tv_dialog_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Редактировать событие"
+        android:textColor="@color/tab_color_events"
+        android:textSize="20sp"
+        android:fontFamily="@font/comfortaa_bold"
+        android:layout_gravity="center_horizontal"/>
+
+    <View
+        android:id="@+id/divider_line"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@color/tab_color_events" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tv_category_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Категория"
+                android:textColor="@color/tab_color_events"
+                android:fontFamily="@font/comfortaa_bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_category"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:hintEnabled="false"
+                app:boxBackgroundColor="@color/write_tab"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:endIconTint="@color/tab_color_events"
+                app:boxStrokeColor="@color/text_input_layout_colors"
+                app:hintTextColor="@color/text_input_layout_colors"
+                app:startIconDrawable="@drawable/ic_category"
+                app:startIconTint="@color/text_input_layout_colors"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_category_label">
+                <AutoCompleteTextView
+                    android:id="@+id/actv_category"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:textColor="@color/text_input_color"
+                    android:popupBackground="@android:color/white"
+                    android:hint="Выберите категорию"
+                    android:textColorHint="@android:color/darker_gray" /> </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/tv_name_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Название"
+                android:textColor="@color/tab_color_events"
+                android:fontFamily="@font/comfortaa_bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/til_category" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_name"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:hintEnabled="false"
+                app:boxBackgroundColor="@color/write_tab"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxStrokeColor="@color/text_input_layout_colors"
+                app:hintTextColor="@color/text_input_layout_colors"
+                app:startIconDrawable="@drawable/ic_title"
+                app:startIconTint="@color/text_input_layout_colors"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_name_label">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_event_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences"
+                    android:textColor="@color/text_input_color"
+                    android:maxLength="50"
+                    android:hint="Введите название..."
+                    android:textColorHint="@android:color/darker_gray" /> </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/tv_color_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Выберите цвет события"
+                android:textColor="@color/tab_color_events"
+                android:fontFamily="@font/comfortaa_bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/til_name" />
+            <LinearLayout
+                android:id="@+id/ll_color_picker_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_color_label">
+                <FrameLayout
+                    android:id="@+id/btn_custom_color"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless">
+                    <ImageView
+                        android:id="@+id/custom_color_stroke"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_circle_stroke"
+                        android:visibility="gone" />
+                    <ImageView
+                        android:id="@+id/custom_color_circle"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/custom_color_button_background" />
+                    <ImageView
+                        android:id="@+id/custom_color_icon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_add_plus" />
+                </FrameLayout>
+                <HorizontalScrollView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:scrollbars="none">
+                    <LinearLayout
+                        android:id="@+id/ll_color_picker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+                        <include layout="@layout/color_swatch" android:id="@+id/color_1"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_2"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_3"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_4"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_5"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_6"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_7"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_8"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_9"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_10"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_11"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_12"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_13"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_14"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_15"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_16"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_17"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_18"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_19"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_20"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_21"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_22"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_23"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_24"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_25"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_26"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_27"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_28"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_29"/>
+                        <include layout="@layout/color_swatch" android:id="@+id/color_30"/>
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_time_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Часы : Минуты"
+                android:textColor="@color/tab_color_events"
+                android:fontFamily="@font/comfortaa_bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ll_color_picker_container" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_time"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:hintEnabled="false"
+                app:boxBackgroundColor="@color/write_tab"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxStrokeColor="@color/text_input_layout_colors"
+                app:hintTextColor="@color/text_input_layout_colors"
+                app:startIconDrawable="@drawable/ic_time"
+                app:startIconTint="@color/text_input_layout_colors"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_time_label">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_event_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:cursorVisible="false"
+                    android:textColor="@color/text_input_color"
+                    android:inputType="none"
+                    android:hint="Нажмите для выбора времени"
+                    android:textColorHint="@android:color/darker_gray" /> </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/tv_description_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Описание"
+                android:textColor="@color/tab_color_events"
+                android:fontFamily="@font/comfortaa_bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/til_time" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_description"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:hintEnabled="false"
+                app:boxBackgroundColor="@color/write_tab"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxStrokeColor="@color/text_input_layout_colors"
+                app:hintTextColor="@color/text_input_layout_colors"
+                app:startIconDrawable="@drawable/ic_description"
+                app:startIconTint="@color/text_input_layout_colors"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_description_label">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_event_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:paddingTop="16dp"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:textColor="@color/text_input_color"
+                    android:lines="4"
+                    android:maxLines="6"
+                    android:hint="Введите описание..."
+                    android:textColorHint="@android:color/darker_gray" /> </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save_event"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Сохранить"
+                android:layout_marginTop="24dp"
+                android:textColor="@android:color/white"
+                android:paddingVertical="12dp"
+                app:backgroundTint="@color/tab_color_events"
+                app:cornerRadius="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/til_description" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_view_tab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:nestedScrollingEnabled="false"
+        android:clipToPadding="false" />  <!-- Убраны padding для полной ширины, clipToPadding для рисования за пределами -->
+
+    <!-- Текст для пустого списка, по центру, привязан к верхнему краю -->
+    <TextView
+        android:id="@+id/tv_empty_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="32dp"
+    android:paddingBottom="16dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:text="Здесь будут ваши добавленные события."
+    android:textColor="@color/divider_color"
+    android:fontFamily="@font/comfortaa_bold"
+    android:textSize="16sp"
+    android:visibility="gone" />
+
+</FrameLayout>

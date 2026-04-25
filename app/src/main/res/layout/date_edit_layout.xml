@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/date_edit_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    android:padding="16dp">
+    <!-- Кнопка "Добавить задачу" (дизайн: белый фон, текст tab_color_daily, обводка 2dp, иконка ic_plus слева) -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#FFFFFF"
+        app:strokeColor="@color/tab_color_daily"
+        app:strokeWidth="2dp"
+        app:cardCornerRadius="8dp"
+        android:layout_marginBottom="8dp"
+        android:clickable="true"
+        android:focusable="true">
+        <LinearLayout
+            android:id="@+id/btn_add_task"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="12dp">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_plus"
+                app:tint="@color/tab_color_daily"
+                android:layout_marginEnd="8dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Добавить задачу"
+                android:textColor="@color/tab_color_daily"
+                android:textSize="16sp"
+                android:fontFamily="@font/comfortaa_bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <!-- Кнопка "Применить шаблон на эту дату" (тот же дизайн) -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#FFFFFF"
+        app:strokeColor="@color/tab_color_daily"
+        app:strokeWidth="2dp"
+        app:cardCornerRadius="8dp"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true">
+        <LinearLayout
+            android:id="@+id/btn_apply_template"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="12dp">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_plus"
+                app:tint="@color/tab_color_daily"
+                android:layout_marginEnd="8dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Применить шаблон на эту дату"
+                android:textColor="@color/tab_color_daily"
+                android:textSize="16sp"
+                android:fontFamily="@font/comfortaa_bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <!-- Expandable для добавления задачи (перемещён под btn_apply_template) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/expandable_add_task_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="8dp"
+        app:strokeColor="@color/tab_color_daily"
+        app:strokeWidth="1dp"
+        android:visibility="gone"
+        android:layout_marginTop="8dp">
+        <LinearLayout
+            android:id="@+id/expandable_add_task"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Название задачи"
+                app:boxBackgroundMode="outline"
+                app:boxStrokeColor="@color/tab_color_daily"
+                app:hintTextColor="@color/tab_color_daily">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_new_task_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="От (HH:MM)"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/tab_color_daily"
+                    app:hintTextColor="@color/tab_color_daily">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_new_start_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:focusable="false"
+                        android:clickable="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" - "
+                    android:textSize="16sp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginHorizontal="8dp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="До (HH:MM)"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/tab_color_daily"
+                    app:hintTextColor="@color/tab_color_daily">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_new_end_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:focusable="false"
+                        android:clickable="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_submit_add"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="сохранить"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="@color/tab_color_daily"
+                android:layout_marginTop="8dp"
+                android:layout_gravity="center" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <!-- Текст "Нет задач" -->
+    <TextView
+        android:id="@+id/tv_no_tasks_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="На эту дату нет задач, вы можете добавить задачи по кнопкам выше"
+        android:textSize="14sp"
+        android:textColor="@color/tab_color_daily"
+        android:fontFamily="@font/comfortaa_bold"
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_marginBottom="8dp" />
+    <!-- RecyclerView для списка задач -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_tasks_edit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+</LinearLayout>

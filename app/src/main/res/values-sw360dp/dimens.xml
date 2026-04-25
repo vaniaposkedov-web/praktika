@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="splash_logo_size">250dp</dimen>
+    <dimen name="splash_text_size">34sp</dimen>
+    <dimen name="splash_text_margin_bottom">24dp</dimen>
+
+    <dimen name="register_logo_size">200dp</dimen>
+    <dimen name="login_logo_size">250dp</dimen>
+    <dimen name="form_max_width">600dp</dimen> <dimen name="container_margin_horizontal">24dp</dimen>
+</resources>

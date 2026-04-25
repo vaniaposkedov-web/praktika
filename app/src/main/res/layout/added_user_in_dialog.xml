@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp"
+    android:backgroundTint="@color/white"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/tab_color_profile"
+    app:strokeWidth="3dp">
+
+    <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <ImageView
+        android:id="@+id/iv_user_icon_dialog"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/student_calendar_logo"
+        android:scaleType="centerCrop" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tv_added_user_dialog"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Username"
+        android:textSize="14sp"
+        android:textColor="@color/tab_color_profile"
+        android:fontFamily="@font/comfortaa_bold"
+        android:layout_marginStart="8dp"
+        android:gravity="center_vertical" />
+
+<com.google.android.material.button.MaterialButton
+    android:id="@+id/btn_delete_user_dialog"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    app:icon="@drawable/ic_delete"
+    app:iconTint="@android:color/black"
+    app:iconSize="24dp"
+    android:backgroundTint="@android:color/transparent"
+    app:cornerRadius="20dp"
+    style="@style/Widget.MaterialComponents.Button.Icon" />
+
+</LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>

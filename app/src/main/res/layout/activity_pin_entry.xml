@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/tab_color_profile"
+    tools:context=".PinEntryActivity">
+
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="60dp"
+        android:src="@drawable/ic_lock"
+        app:tint="@android:color/white" />
+
+    <TextView
+        android:id="@+id/tv_pin_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:fontFamily="@font/comfortaa_bold"
+        android:textColor="@android:color/white"
+        android:textSize="22sp"
+        tools:text="Создайте PIN-код" />
+
+    <TextView
+        android:id="@+id/tv_pin_subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:textColor="#B3FFFFFF"
+        android:textSize="16sp"
+        tools:text="Этот PIN-код будет использоваться для доступа к настройкам родительского контроля." />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/et_pin_1"
+            style="@style/PinEditText"
+            android:inputType="number"/>
+
+        <EditText
+            android:id="@+id/et_pin_2"
+            style="@style/PinEditText"
+            android:inputType="number"/>
+
+        <EditText
+            android:id="@+id/et_pin_3"
+            style="@style/PinEditText"
+            android:inputType="number"/>
+
+        <EditText
+            android:id="@+id/et_pin_4"
+            style="@style/PinEditText"
+            android:inputType="number"/>
+    </LinearLayout>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_confirm_pin"
+        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Подтвердить"
+        android:textColor="@color/tab_color_profile"
+        app:backgroundTint="@android:color/white"
+        app:cornerRadius="16dp" />
+
+    <ProgressBar
+        android:id="@+id/progress_bar_pin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+</LinearLayout>

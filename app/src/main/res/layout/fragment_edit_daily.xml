@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <ProgressBar
+        android:id="@+id/loading_progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/tab_color_daily" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/content_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/inner_linear_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="16dp">
+
+                <ImageView
+                    android:id="@+id/iv_back"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_back_arrow"
+                    android:contentDescription="Вернуться назад"
+                    android:background="@drawable/circle_white"
+                    android:scaleType="centerInside"
+                    android:padding="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardBackgroundColor="@color/tab_color_daily"
+                    app:cardElevation="0dp">
+                    <TextView
+                        android:id="@+id/tv_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="Настройка ежедневника"
+                        android:textSize="18sp"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="@font/comfortaa_bold"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="16dp"/>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Выберите режим редактирования"
+                android:textSize="16sp"
+                android:textColor="@color/tab_color_daily"
+                android:fontFamily="@font/comfortaa_bold"
+                android:gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btn_edit_date"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/tab_color_daily"
+                    app:cardBackgroundColor="@android:color/white">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="12dp">
+                        <ImageView
+                            android:id="@+id/iv_edit_date_icon"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_edit"
+                            app:tint="@color/tab_color_daily" />
+                        <TextView
+                            android:id="@+id/tv_edit_date_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Редактор дат"
+                            android:textColor="@color/tab_color_daily"
+                            android:fontFamily="@font/comfortaa_bold"
+                            android:gravity="center" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btn_delete_date"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/tab_color_daily"
+                    app:cardBackgroundColor="@android:color/white">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="12dp">
+                        <ImageView
+                            android:id="@+id/iv_delete_date_icon"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_delete"
+                            app:tint="@color/tab_color_daily" />
+                        <TextView
+                            android:id="@+id/tv_delete_date_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Удаление"
+                            android:textColor="@color/tab_color_daily"
+                            android:fontFamily="@font/comfortaa_bold"
+                            android:gravity="center"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/edit_calendar_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardCornerRadius="30dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="19dp"
+                    android:background="@color/tab_color_daily">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardElevation="0dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardUseCompatPadding="false"
+                        app:cardPreventCornerOverlap="true">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp">
+                            <ImageView
+                                android:id="@+id/edit_month_background_image"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerCrop"
+                                tools:src="@drawable/daily_august" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="horizontal"
+                                android:gravity="bottom"
+                                android:padding="2dp">
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_marginEnd="12dp"
+                                    android:layout_marginBottom="12dp"
+                                    app:cardBackgroundColor="@color/white"
+                                    app:cardCornerRadius="12dp"
+                                    app:cardElevation="2dp">
+
+                                    <TextView
+                                        android:id="@+id/edit_month_year_text"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center"
+                                        android:paddingTop="2dp"
+                                        android:paddingBottom="2dp"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp"
+                                        android:maxLines="1"
+                                        android:autoSizeTextType="uniform"
+                                        android:autoSizeMinTextSize="12sp"
+                                        android:autoSizeMaxTextSize="18sp"
+                                        android:fontFamily="@font/comfortaa_bold"
+                                        android:textColor="@color/tab_color_daily"
+                                        tools:text="Август 2025" />
+                                </androidx.cardview.widget.CardView>
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="top|center_vertical"
+                                    android:layout_gravity="top|end"
+                                    android:layout_marginTop="12dp"
+                                    android:layout_marginEnd="12dp">
+
+                                    <ImageView
+                                        android:id="@+id/edit_prev_month_button"
+                                        android:layout_width="50dp"
+                                        android:layout_height="50dp"
+                                        android:src="@drawable/ic_chevron_left"
+                                        android:scaleType="centerInside"
+                                        android:padding="7dp"
+                                        android:layout_marginEnd="4dp"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        app:tint="@color/white" />
+
+                                    <ImageView
+                                        android:id="@+id/edit_next_month_button"
+                                        android:layout_width="50dp"
+                                        android:layout_height="50dp"
+                                        android:src="@drawable/ic_chevron_right"
+                                        android:scaleType="centerInside"
+                                        android:padding="7dp"
+                                        android:layout_marginStart="4dp"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        app:tint="@color/white" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </FrameLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"/>
+
+                    <com.example.calendarfamely.Daily.ui.views.DailyCalendarView
+                        android:id="@+id/edit_calendar_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:id="@+id/tv_select_date_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Выберите дату для редактирования"
+                android:textSize="14sp"
+                android:textColor="@color/tab_color_daily"
+                android:fontFamily="@font/comfortaa_bold"
+                android:gravity="center"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                tools:visibility="visible"/>
+
+            <TextView
+                android:id="@+id/tv_no_tasks_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="На эту дату нет задач, вы можете добавить задачи по кнопкам выше"
+                android:textSize="14sp"
+                android:textColor="@color/tab_color_daily"
+                android:fontFamily="@font/comfortaa_bold"
+                android:gravity="center"
+                android:visibility="gone"
+                android:layout_marginBottom="16dp"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/delete_mode_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/tv_delete_prompt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Выберите дату для очистки"
+                    android:gravity="center"
+                    android:textColor="@color/tab_color_daily"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="8dp"
+                    android:visibility="gone"
+                    tools:visibility="visible"/>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/delete_calendar_card_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="30dp"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    app:cardElevation="4dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/tab_color_daily"
+                        android:orientation="vertical"
+                        android:padding="19dp">
+                        <com.example.calendarfamely.Daily.ui.views.DeletionCalendarView
+                            android:id="@+id/delete_calendar_view"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/single_task_delete_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+                    <TextView
+                        android:id="@+id/tv_single_delete_prompt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Задачи на выбранную дату:"
+                        android:gravity="center"
+                        android:textColor="@color/tab_color_daily"
+                        android:fontFamily="@font/comfortaa_bold"
+                        android:textSize="16sp"
+                        android:layout_marginBottom="8dp"/>
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_deletable_tasks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:listitem="@layout/item_deletable_task"
+                        tools:itemCount="3"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/delete_buttons_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="16dp"
+                    android:animateLayoutChanges="true">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_action_delete_date"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:text="Массовое удаление"
+                        android:fontFamily="@font/comfortaa_bold"
+                        app:strokeColor="@color/tab_color_daily"
+                        android:textColor="@color/tab_color_daily"
+                        app:icon="@drawable/ic_delete_forever"
+                        app:iconTint="@color/tab_color_daily"
+                        app:cornerRadius="12dp"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_action_clear_content"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="Очистить дату"
+                        android:fontFamily="@font/comfortaa_bold"
+                        app:strokeColor="@color/tab_color_daily"
+                        android:textColor="@color/tab_color_daily"
+                        app:icon="@drawable/ic_clear_all"
+                        app:iconTint="@color/tab_color_daily"
+                        app:cornerRadius="12dp"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_selected_dates_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Выбранные даты:"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:textColor="@color/tab_color_daily"
+                    android:textSize="16sp"
+                    android:layout_marginTop="16dp"
+                    android:visibility="gone"
+                    tools:visibility="visible"/>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_selected_dates"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    tools:listitem="@layout/item_selected_date"
+                    tools:itemCount="2"/>
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/buttons_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="16dp"
+                tools:visibility="visible">
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btn_add_task_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/tab_color_daily"
+                    app:strokeColor="@color/tab_color_daily"
+                    app:strokeWidth="2dp"
+                    app:cardCornerRadius="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <LinearLayout
+                            android:id="@+id/btn_add_task"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:padding="12dp">
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/ic_plus"
+                                app:tint="@android:color/white"
+                                android:layout_marginEnd="8dp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Добавить задачу"
+                                android:textColor="@android:color/white"
+                                android:textSize="16sp"
+                                android:fontFamily="@font/comfortaa_bold" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:id="@+id/add_task_expandable"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="12dp"
+                            android:visibility="gone">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Название задачи"
+                                android:textColor="@android:color/white"
+                                android:textSize="14sp"
+                                android:fontFamily="@font/comfortaa_bold"
+                                android:layout_marginBottom="4dp"/>
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:cardCornerRadius="8dp"
+                                app:cardBackgroundColor="@android:color/white"
+                                app:cardElevation="0dp"
+                                app:strokeWidth="0dp"
+                                android:layout_marginBottom="12dp">
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical"
+                                    android:paddingHorizontal="12dp">
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:src="@drawable/ic_edit"
+                                        app:tint="@color/tab_color_daily"
+                                        android:layout_marginEnd="8dp"
+                                        android:contentDescription="Icon" />
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/et_title_add"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:hint="Введите название"
+                                        android:textSize="16sp"
+                                        android:background="@android:color/transparent"
+                                        android:paddingVertical="12dp"
+                                        android:textColor="#424242"
+                                        android:textColorHint="#9E9E9E"
+                                        android:textCursorDrawable="@null"/>
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Время"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/comfortaa_bold"
+                                    android:layout_marginBottom="4dp"/>
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    app:cardCornerRadius="8dp"
+                                    app:cardBackgroundColor="@android:color/white"
+                                    app:cardElevation="0dp"
+                                    app:strokeWidth="0dp">
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal"
+                                        android:gravity="center_vertical"
+                                        android:paddingHorizontal="12dp">
+                                        <ImageView
+                                            android:layout_width="24dp"
+                                            android:layout_height="24dp"
+                                            android:src="@drawable/ic_clock"
+                                            app:tint="@color/tab_color_daily"
+                                            android:layout_marginEnd="8dp"
+                                            android:contentDescription="Icon" />
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/et_task_time_add"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:hint="Укажите время"
+                                            android:textSize="16sp"
+                                            android:background="@android:color/transparent"
+                                            android:paddingVertical="12dp"
+                                            android:textColor="#424242"
+                                            android:textColorHint="#9E9E9E"
+                                            android:inputType="none"
+                                            android:focusable="false"
+                                            android:clickable="true"
+                                            android:textCursorDrawable="@null"/>
+                                    </LinearLayout>
+                                </com.google.android.material.card.MaterialCardView>
+                            </LinearLayout>
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_apply_add"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Добавить"
+                                android:textColor="@color/tab_color_daily"
+                                android:backgroundTint="@android:color/white"
+                                app:icon="@drawable/ic_plus"
+                                app:iconTint="@color/tab_color_daily"
+                                android:layout_marginTop="16dp"
+                                app:cornerRadius="8dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btn_apply_template_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:strokeColor="@color/tab_color_daily"
+                    app:strokeWidth="2dp"
+                    app:cardCornerRadius="16dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <LinearLayout
+                        android:id="@+id/btn_apply_template"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="12dp">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_plus"
+                            app:tint="@color/tab_color_daily"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Применить шаблон на эту дату"
+                            android:textColor="@color/tab_color_daily"
+                            android:textSize="16sp"
+                            android:fontFamily="@font/comfortaa_bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tasks_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="16dp"
+                tools:visibility="visible">
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_tasks_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    tools:visibility="visible"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

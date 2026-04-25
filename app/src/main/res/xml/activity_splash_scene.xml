@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:motion="http://schemas.android.com/apk/res-auto">
+
+    <Transition
+        motion:constraintSetEnd="@+id/end"
+        motion:constraintSetStart="@+id/start"
+        motion:duration="2500"
+        motion:autoTransition="animateToEnd">
+
+        <KeyFrameSet>
+            <KeyAttribute
+                motion:motionTarget="@+id/logoImage"
+                motion:framePosition="30"
+                android:alpha="0.5" />
+
+            <KeyAttribute
+                motion:motionTarget="@+id/appTitle"
+                motion:framePosition="50"
+                android:alpha="0.5" />
+        </KeyFrameSet>
+    </Transition>
+
+    <ConstraintSet android:id="@+id/start">
+        <Constraint
+            android:id="@+id/backgroundView"
+            android:layout_width="1200dp"
+            android:layout_height="1200dp"
+            android:rotation="0"
+            android:translationX="-100dp"
+            android:translationY="-100dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="parent" />
+
+        <Constraint
+            android:id="@+id/logoImage"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:alpha="0"
+            android:translationX="-200dp"
+            motion:layout_constraintBottom_toTopOf="@id/appTitle"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="parent"
+            motion:layout_constraintVertical_chainStyle="packed"
+            android:layout_marginBottom="20dp" />
+
+        <Constraint
+            android:id="@+id/appTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0"
+            android:translationX="-200dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toBottomOf="@id/logoImage" />
+    </ConstraintSet>
+
+    <ConstraintSet android:id="@+id/end">
+        <Constraint
+            android:id="@+id/backgroundView"
+            android:layout_width="1200dp"
+            android:layout_height="1200dp"
+            android:rotation="45"
+            android:translationX="0dp"
+            android:translationY="0dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="parent" />
+
+        <Constraint
+            android:id="@+id/logoImage"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:scaleX="1"
+            android:scaleY="1"
+            android:alpha="1"
+            android:translationX="0dp"
+            motion:layout_constraintBottom_toTopOf="@id/appTitle"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="parent"
+            motion:layout_constraintVertical_chainStyle="packed"
+            android:layout_marginBottom="20dp" />
+
+        <Constraint
+            android:id="@+id/appTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="1"
+            android:translationX="0dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toBottomOf="@id/logoImage" />
+    </ConstraintSet>
+</MotionScene>

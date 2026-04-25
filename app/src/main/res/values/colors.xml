@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="divider_color">#FFBBBBBB</color>
+    <color name="event_background_1">#FFCCFFCC</color>
+    <color name="event_background_2">#FFFFCCCC</color>
+    <color name="gray">#B0BEC5</color>
+    <color name="accent">#FF5722</color>
+    <color name="blue">#3B82F6</color>
+    <color name="green">#22C55E</color>
+    <color name="purple">#A855F7</color>
+    <color name="orange">#FF6D00</color>
+    <color name="pink">#FF4081</color>
+    <color name="card_background">#FFF3E0</color>
+    <color name="primary_yellow">#FFC107</color>
+    <color name="text_error">#D32F2F</color>
+    <color name="error_red">#D32F2F</color>
+    <color name="text_light">#FFFFFF</color>
+    <color name="text_dark">#212121</color>
+    <color name="primary_pink">#F06292</color>
+    <color name="primary_purple">#AB47BC</color>
+    <color name="primary_green">#4CAF50</color>
+    <color name="accent_success">#4CAF50</color>
+    <color name="primary_blue">#2196F3</color>
+    <color name="accent_purple">#7B1FA2</color>
+    <color name="bg_light">#FFF5F7FA</color>
+    <color name="bg_gradient_start">#FFBBDEFB</color>
+    <color name="bg_gradient_end">#FF80DEEA</color>
+    <color name="shadow_light">#FFE0E7F2</color>
+    <color name="shadow_dark">#FFB0BEC5</color>
+    <color name="highlight_blue">#FF2196F3</color>
+    <color name="highlight_green">#FF4CAF50</color>
+    <color name="highlight_orange">#FFFF9800</color>
+    <color name="neon_white">#FFFFFFFF</color>
+    <color name="neon_yellow">#FFFFCA28</color>
+    <color name="gold">#FFFFD700</color>
+    <color name="silver">#FFC0C0C0</color>
+    <color name="bronze">#FFCD7F32</color>
+    <color name="dark_background">#FF1A1A1A</color>
+    <color name="light_background">#FFFFFF</color>
+    <color name="light_primary">#1976D2</color>
+    <color name="buttonTextColor">#FFFFFF</color>
+    <color name="iconTint">#1A1A1A</color>
+    <color name="google_blue">#4285F4</color>
+    <!-- Другие цвета, если есть -->
+    <color name="blue_border">#2196F3</color>
+    <color name="admin_text">#2724AA</color>
+    <color name="border_color">#4644D9</color>
+    <color name="blue_text">#4C78D9</color>
+    <color name="tab_color_events">#4C78D9</color>
+    <color name="tab_color_daily">#2A428C</color>
+    <color name="tab_color_profile">#16234D</color>
+    <color name="tab_text_color">#FFFFFF</color>
+    <color name="write_tab">#D9D9D9</color>
+    <color name="dop_tab">#0852C5</color>
+    <!-- NEW COLORS FOR WISH MAP -->
+    <color name="wish_background_color">#242D45</color>
+    <color name="wish_star_color">#E5C549</color>
+    <color name="wish_text_color">#FFFFFF</color>
+    <color name="wish_checkpoint_color">#FFFFFF</color>
+
+    <color name="text_secondary">#757575</color>
+    <color name="edit_text_background_grey">#F0F0F0</color>
+
+    <color name="weekend_background">#4D4CAF50</color>
+
+    <color name="event_color_light_pink">#FFD1DC</color>
+    <color name="event_color_apricot">#EFA94A</color>
+    <color name="event_color_pastel_green">#77DD77</color>
+    <color name="event_color_pumpkin">#FF7514</color>
+    <color name="event_color_rose">#FF9BAA</color>
+    <color name="event_color_bittersweet">#E4717A</color>
+
+    <color name="text_input_color">#333333</color>
+    <color name="red_error_color">#D32F2F</color>
+    <color name="green_success_color">#388E3C</color>
+    <color name="text_dark_gray">#666666</color>
+
+    <color name="emotion_gnev_color">#FF4081</color>
+    <color name="emotion_grust_color">#64B5F6</color>
+    <color name="emotion_neitral_color">#9E9E9E</color>
+    <color name="emotion_radost_color">#FFD600</color>
+    <color name="emotion_strax_color">#AB47BC</color>
+    <color name="grey_icon_tint">#AAAAAA</color>
+    <color name="dialog_background_color">#FFFFFF</color>
+    <color name="mood_chart_placeholder">#E0E0E0</color>
+    <color name="color_circle">#4C78D9</color> <color name="color_stroke">#8A9ED6</color>
+    <color name="event_color_1">#FF7EB9</color> <color name="event_color_2">#FF655B</color> <color name="event_color_3">#FFB823</color> <color name="event_color_4">#82E28A</color> <color name="event_color_5">#75C7FF</color> <color name="event_color_6">#A594F9</color>
+    <color name="calendar_weekend_red">#e92530</color>
+    <color name="holo_red_dark">#CC0000</color>
+
+
+    <color name="splash_background">#FFFFFF</color>
+    <color name="event_color_light_blue">#FFA0E6F0</color>
+    <color name="event_color_mint">#FF98FB98</color>
+    <color name="event_color_lavender">#FFE6E6FA</color>
+    <color name="event_color_canary">#FFFFFACD</color>
+    <color name="calendar_other_month">#808080</color>
+
+    <color name="role_dad_blue">#FF4A8DFF</color>
+    <color name="role_mom_pink">#FFFF629A</color>
+    <color name="role_son_green">#FF34C924</color>
+    <color name="role_daughter_yellow">#FFFFC107</color>
+    <color name="role_grandma_orange">#FFFF9800</color>
+    <color name="role_grandpa_brown">#FF8D6E63</color>
+    <color name="role_other_gray">#FF9E9E9E</color>
+
+    <color name="role_junior_red">#FFD32F2F</color>
+    <color name="role_senior_purple">#FF7B1FA2</color>
+    <color name="grey_text">#757575</color>
+
+
+</resources>

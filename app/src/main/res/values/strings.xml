@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">Студенческий календарь</string>
+    <string name="add_event_button">Добавить событие</string>
+    <string name="error_overlapping_events">Слишком много пересекающихся событий!</string>
+
+    <string name="back">Назад</string>
+
+
+    <string name="subtitle_wish_next">Поставьте контрольные точки на пути к цели</string>
+    <string name="your_wish_is">Ваше желание: %1$s</string>
+    <string name="checkpoint_prompt">Введите подцель на эту дату:</string>
+    <string name="checkpoint_error_fill_first">Сначала заполните контрольную точку</string>
+    <string name="error_empty_subgoal">Подцель не может быть пустой</string>
+
+    <string name="title_add_adult">Добавить взрослого</string>
+    <string name="action_back">Назад</string>
+
+    <string name="mode_search_global">Поиск по базе</string>
+    <string name="mode_search_contacts">Контакты</string>
+
+    <string name="hint_search_global">Имя, телефон или почта</string>
+    <string name="hint_search_contacts">Фильтр контактов...</string>
+
+    <string name="search_no_results">Ничего не найдено</string>
+    <string name="search_permission_error">Нет доступа к контактам</string>
+
+    <string name="a11y_mode_global_selected">Выбран режим: Поиск по базе</string>
+    <string name="a11y_mode_contacts_selected">Выбран режим: Контакты</string>
+
+    <string name="title_add_event">Добавить событие</string>
+    <string name="title_edit_event">Редактировать событие</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_save">Сохранить</string>
+
+    <string name="label_category">Категория</string>
+    <string name="hint_select_category">Выберите категорию</string>
+
+    <string name="label_name">Название</string>
+    <string name="hint_enter_name">Введите название…</string>
+
+    <string name="label_color">Выберите цвет события</string>
+    <string name="a11y_custom_color">Выбрать свой цвет</string>
+    <string name="a11y_color_preset">Цвет %1$d</string> <string name="a11y_color_selected">Выбран цвет %1$d</string>
+    <string name="a11y_custom_color_selected">Выбран свой цвет</string>
+
+    <string name="label_time">Часы : Минуты</string>
+    <string name="hint_select_time">Нажмите для выбора времени</string>
+    <string name="title_time_picker">Выберите время</string>
+
+    <string name="label_description">Описание</string>
+    <string name="hint_enter_description">Введите описание...</string>
+
+    <string name="error_empty_name">Введите название события</string>
+    <string name="msg_event_added">Событие добавлено</string>
+    <string name="msg_event_updated">Событие обновлено</string>
+    <string name="error_generic">Ошибка: %1$s</string>
+    <string name="error_id_not_found">Ошибка: ID события не найден</string>
+
+
+    <string name="title_add_group_event">Событие для группы</string>
+    <string name="action_close">Закрыть</string>
+
+    <string name="a11y_prev_month">Предыдущий месяц</string>
+    <string name="a11y_next_month">Следующий месяц</string>
+    <string name="a11y_month_display">Отображается %1$s</string>
+    <string name="header_selected_date">Событие на %1$s</string>
+
+    <string name="label_event_name">Название события</string>
+    <string name="hint_event_name_example">Например, поход в кино</string>
+
+    <string name="label_event_time">Время события</string>
+    <string name="hint_event_time_select">Нажмите, чтобы выбрать время</string>
+
+    <string name="label_event_desc">Описание события (необязательно)</string>
+    <string name="hint_event_desc">Добавьте детали...</string>
+
+    <string name="label_for_all_members">Для всех членов группы</string>
+    <string name="label_for_individual_members">Для отдельных членов группы</string>
+    <string name="header_group_members">Участники группы</string>
+    <string name="section_admins">Администраторы</string>
+    <string name="section_participants">Участники</string>
+
+    <string name="a11y_members_list_shown">Список участников показан</string>
+    <string name="a11y_members_list_hidden">Список участников скрыт</string>
+
+    <string name="error_group_id_not_found">Ошибка: ID группы не найден</string>
+    <string name="error_user_not_found">Ошибка: пользователь не найден</string>
+    <string name="error_select_one_member">Выберите хотя бы одного участника</string>
+    <string name="msg_event_published">Событие успешно опубликовано!</string>
+    <string name="error_publish_failed">Ошибка публикации: %1$s</string>
+
+    <string name="title_assign_task_for">Задача для %1$s</string>
+    <string name="label_task_name">Название</string>
+    <string name="hint_task_name">Введите название...</string>
+
+    <string name="label_task_reward">Награда (необязательно)</string>
+    <string name="hint_task_reward">Введите награду...</string>
+
+    <string name="label_task_time">Время (необязательно)</string>
+
+    <string name="label_photo_report">Требуется фото-отчет</string>
+    <string name="action_add_task">Добавить задачу</string>
+    <string name="action_loading">Загрузка...</string>
+    <string name="action_checking">Проверка...</string>
+    <string name="action_adding">Добавляю...</string>
+
+    <string name="error_current_user_not_found">Ошибка: не найден текущий пользователь</string>
+    <string name="error_author_not_found">Не удалось найти имя автора задачи</string>
+    <string name="error_load_failed">Ошибка: не удалось загрузить данные</string>
+    <string name="error_enter_task_text">Введите текст задачи</string>
+    <string name="error_task_limit_reached">Ошибка: Вы не можете назначить более 5 активных задач этому пользователю.</string>
+    <string name="msg_task_added">Задача успешно добавлена!</string>
+    <string name="header_task_date">Задача на: %1$s</string>
+
+    <string name="a11y_today">Сегодня</string>
+</resources>

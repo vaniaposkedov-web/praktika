@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9F9F9"
+    android:orientation="vertical"
+    tools:context=".AssignTaskActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/white"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <ImageView
+            android:id="@+id/iv_exit"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_close"
+            android:padding="8dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/tab_color_daily" />
+
+        <TextView
+            android:id="@+id/tv_assign_task_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/comfortaa_bold"
+            android:textColor="@color/tab_color_daily"
+            android:textSize="20sp"
+            android:accessibilityHeading="true"
+            tools:text="Задача для Ивана" />
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F0F0F0" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/calendar_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/year_navigation_header"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/tab_color_profile"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="11dp"
+                        android:paddingBottom="11dp">
+
+                        <ImageView
+                            android:id="@+id/btn_prev_month"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_chevron_left"
+                            android:contentDescription="@string/a11y_prev_month"
+                            app:tint="@android:color/white" />
+
+                        <TextView
+                            android:id="@+id/month_text_header"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/comfortaa_bold"
+                            android:gravity="center_horizontal"
+                            android:accessibilityLiveRegion="polite"
+                            tools:text="Сентябрь"
+                            android:textColor="@android:color/white"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:id="@+id/year_text_header"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/comfortaa_bold"
+                            android:gravity="center_horizontal"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            tools:text="2025"
+                            android:textColor="@android:color/white"
+                            android:textSize="18sp" />
+
+                        <ImageView
+                            android:id="@+id/btn_next_month"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_chevron_right"
+                            android:contentDescription="@string/a11y_next_month"
+                            app:tint="@android:color/white" />
+
+                        <TextView
+                            android:id="@+id/today_button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/current_item_background"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/comfortaa_bold"
+                            android:gravity="center"
+                            android:paddingVertical="8dp"
+                            android:paddingHorizontal="16dp"
+                            android:text="@string/a11y_today"
+                            android:textColor="@color/tab_color_events"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <com.example.calendarfamely.events.ui.view.CustomCalendarView
+                        android:id="@+id/custom_calendar_view_task"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/tab_color_profile"
+                        android:paddingStart="19dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="19dp"
+                        android:paddingBottom="16dp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <LinearLayout
+                android:id="@+id/task_input_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:animateLayoutChanges="true"
+                android:background="@drawable/bg_white_rounded_corners_16dp"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/tv_selected_date_header"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:textColor="@color/tab_color_profile"
+                    android:textSize="18sp"
+                    android:accessibilityHeading="true"
+                    android:accessibilityLiveRegion="polite"
+                    tools:text="Задача на: 14 Ноября 2025" />
+
+                <TextView
+                    android:id="@+id/tv_name_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:text="@string/label_task_name"
+                    android:textColor="@color/tab_color_profile"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/til_category" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_task_name"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/hint_task_name"
+                    android:textColorHint="@android:color/darker_gray"
+                    app:boxBackgroundColor="@color/write_tab"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+
+                    app:boxStrokeColor="@color/tab_color_profile"
+                    app:hintTextColor="@color/tab_color_profile"
+
+                    app:boxStrokeWidth="1dp"
+                    app:boxStrokeWidthFocused="2dp"
+                    app:startIconDrawable="@drawable/ic_edit_note"
+                    app:startIconTint="@color/tab_color_profile">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_task_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences"
+                        android:textColor="@color/text_input_color" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:id="@+id/tv_color_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:text="@string/label_color"
+                    android:textColor="@color/tab_color_profile" />
+
+                <LinearLayout
+                    android:id="@+id/ll_color_picker_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/btn_custom_color"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/a11y_custom_color"
+                        android:importantForAccessibility="yes"
+                        android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                        <ImageView
+                            android:id="@+id/custom_color_stroke"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/color_circle_stroke"
+                            android:visibility="gone"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/tab_color_profile" />
+
+                        <ImageView
+                            android:id="@+id/custom_color_circle"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/custom_color_button_background"
+                            android:importantForAccessibility="no" />
+
+                        <ImageView
+                            android:id="@+id/custom_color_icon"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_add_plus"
+                            android:importantForAccessibility="no" />
+                    </FrameLayout>
+
+                    <HorizontalScrollView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/ll_color_picker"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <include android:id="@+id/color_1" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_2" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_3" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_4" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_5" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_6" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_7" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_8" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_9" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_10" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_11" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_12" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_13" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_14" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_15" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_16" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_17" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_18" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_19" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_20" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_21" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_22" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_23" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_24" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_25" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_26" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_27" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_28" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_29" layout="@layout/color_swatch" />
+                            <include android:id="@+id/color_30" layout="@layout/color_swatch" />
+
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_reward_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:text="@string/label_task_reward"
+                    android:textColor="@color/tab_color_profile" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_task_reward"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/hint_task_reward"
+                    android:textColorHint="@android:color/darker_gray"
+                    app:boxBackgroundColor="@color/write_tab"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+
+                    app:boxStrokeColor="@color/tab_color_profile"
+                    app:hintTextColor="@color/tab_color_profile"
+
+                    app:boxStrokeWidth="1dp"
+                    app:boxStrokeWidthFocused="2dp"
+                    app:startIconDrawable="@drawable/ic_reward"
+                    app:startIconTint="@color/tab_color_profile">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_task_reward"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences"
+                        android:textColor="@color/text_input_color" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:id="@+id/tv_time_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:text="@string/label_task_time"
+                    android:textColor="@color/tab_color_profile" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_task_time"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/hint_select_time"
+                    android:textColorHint="@android:color/darker_gray"
+                    app:boxBackgroundColor="@color/write_tab"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+
+                    app:boxStrokeColor="@color/tab_color_profile"
+                    app:hintTextColor="@color/tab_color_profile"
+
+                    app:boxStrokeWidth="1dp"
+                    app:boxStrokeWidthFocused="2dp"
+                    app:startIconDrawable="@drawable/ic_time"
+                    app:startIconTint="@color/tab_color_profile">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_task_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:textColor="@color/text_input_color" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switch_photo_report"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:text="@string/label_photo_report"
+                    android:textColor="@color/tab_color_profile"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_save_task"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:minHeight="56dp"
+                    android:text="@string/action_add_task"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    app:backgroundTint="@color/tab_color_profile"
+                    app:cornerRadius="28dp"
+                    app:rippleColor="@android:color/white" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

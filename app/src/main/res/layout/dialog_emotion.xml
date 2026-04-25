@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/dialog_background">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:fontFamily="@font/comfortaa_bold"
+        android:text="Как вы себя чувствуете сегодня?"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:textAlignment="center" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_emotion_carousel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp" />
+
+    <EditText
+        android:id="@+id/et_emotion_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:hint="Добавьте короткую заметку "
+        android:inputType="textCapSentences|textMultiLine"
+        android:maxLines="3"
+        android:minLines="1"
+        android:fontFamily="@font/comfortaa_regular"
+        android:background="@drawable/edittext_rounded_bg"
+        android:padding="12dp"
+        android:gravity="top"
+        android:textColorHint="#9E9E9E"
+        android:textColor="@color/black"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/btn_save_emotion"
+        style="@style/Widget.Material3.Button.Icon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Сохранить"
+        android:enabled="false"
+        android:fontFamily="@font/comfortaa_bold"
+        app:icon="@drawable/ic_save"
+        app:iconGravity="textStart"
+        app:iconTint="@color/white"
+        app:backgroundTint="@color/tab_color_events"
+        android:textColor="@color/white"
+        app:cornerRadius="16dp" />
+</LinearLayout>
+

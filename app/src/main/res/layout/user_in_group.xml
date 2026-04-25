@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="30dp"
+    app:cardBackgroundColor="@color/tab_color_profile"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/tab_color_events"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="8dp">
+
+<ImageView
+    android:id="@+id/iv_user_icon_group"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    android:src="@drawable/ic_google"
+    android:scaleType="centerCrop" />
+
+<com.google.android.material.textview.MaterialTextView
+    android:id="@+id/tv_user_name_group"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:text="Username"
+    android:textSize="14sp"
+    android:textColor="@android:color/white"
+    android:fontFamily="@font/comfortaa_bold"
+    android:layout_marginStart="8dp"
+    android:gravity="center_vertical" />
+
+<com.google.android.material.button.MaterialButton
+    android:id="@+id/btn_delete_user_group"
+    style="@style/Widget.MaterialComponents.Button.Icon"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    android:background="@drawable/circle_button_background"
+    android:paddingLeft="8dp"
+    app:backgroundTint="@null"
+    app:icon="@drawable/ic_delete"
+    app:iconPadding="3dp"
+    app:iconSize="24dp"
+    app:iconTint="@android:color/black"
+    android:layout_marginStart="4dp" />
+
+<com.google.android.material.button.MaterialButton
+    android:id="@+id/btn_admin_user_group"
+    style="@style/Widget.MaterialComponents.Button.Icon"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    android:background="@drawable/circle_button_background"
+    android:paddingLeft="8dp"
+    app:backgroundTint="@null"
+    app:icon="@drawable/student_calendar_logo"
+    app:iconPadding="3dp"
+    app:iconSize="24dp"
+    app:iconTint="@android:color/black"
+    android:layout_marginStart="4dp" />
+
+</LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>

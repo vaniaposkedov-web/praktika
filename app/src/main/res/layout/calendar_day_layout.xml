@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:clipChildren="false"
+    tools:background="@color/tab_color_events">
+
+    <ImageView
+        android:id="@+id/today_background"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:src="@drawable/circle_today"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/event_background_today"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        tools:src="@drawable/calendar_day_shape"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/event_background"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        tools:src="@drawable/event_background_shape"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/day_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="@font/comfortaa_bold"
+        android:gravity="center"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        tools:text="25" />
+
+    <FrameLayout
+        android:id="@+id/category_marker_container"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/circle_white"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/iv_category_marker"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="center"
+            android:visibility="visible"
+            tools:src="@drawable/ic_shape" />
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/selection_overlay"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:src="@drawable/selection_outline"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/marker_production"
+        android:layout_width="19dp"
+        android:layout_height="19dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="-7dp"
+        android:src="@drawable/product_calendar_icon2"
+        android:visibility="gone"
+        android:rotation="-15"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/marker_academic"
+        android:layout_width="19dp"
+        android:layout_height="19dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-7dp"
+        android:layout_marginEnd="0dp"
+        android:src="@drawable/academic_calendar_icon2"
+        android:visibility="gone"
+        android:rotation="15"
+        tools:visibility="visible" />
+
+</FrameLayout>
